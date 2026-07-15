@@ -1,0 +1,1144 @@
+<!-- =========================================================
+     EA FC 26 Card Creator — Main Page
+     Spill The Code branding appears in both header corners,
+     with the app title centered between them.
+     ========================================================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA FC 26 Card Creator</title>
+
+    <!-- Google Fonts: Rajdhani (bold titles/numbers) + Barlow Condensed (body text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- All styles live in this separate file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER — Top bar with the app title
+     ========================================================= -->
+<header class="header">
+    <img class="header-logo" src="images/spill_the_code_logo.png" alt="Spill The Code logo">
+
+    <div class="header-brand">
+        <div class="brand-logo">Spill <span>The</span> Code</div>
+        <div class="app-subtitle">Ultimate <span>FIFA</span> Card Maker</div>
+    </div>
+
+    <div class="header-right">
+        <img class="header-logo" src="images/spill_the_code_logo.png" alt="Spill The Code logo">
+    </div>
+</header>
+
+
+<!-- =========================================================
+     APP LAYOUT — Two-column grid (controls | preview)
+     ========================================================= -->
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         LEFT PANEL — All the controls / form inputs
+         ===================================================== -->
+    <aside class="controls-panel">
+
+
+        <!-- SECTION: Card Design ----------------------------- -->
+        <div class="control-group">
+            <div class="section-title">Card Design</div>
+
+            <!-- 3-column grid of card type buttons.
+                 Each button has data-type matching a CSS class name.
+                 JS reads data-type and applies it to the card div. -->
+            <div class="card-type-grid">
+
+                <button class="card-type-btn active" data-type="gold-rare" onclick="setCardType(this)">
+                    <!-- Small gradient swatch previewing the card colour -->
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#8a6a00,#f0d060,#c9a227)">★</div>
+                    Gold Rare
+                </button>
+
+                <button class="card-type-btn" data-type="gold-common" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#8a6a00,#c9a227)"></div>
+                    Gold
+                </button>
+
+                <button class="card-type-btn" data-type="silver-common" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#606878,#d0d8e8)"></div>
+                    Silver
+                </button>
+
+                <button class="card-type-btn" data-type="bronze-common" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#6a3010,#c87840)"></div>
+                    Bronze
+                </button>
+
+                <button class="card-type-btn" data-type="totw" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#050510,#2e2e60)">IF</div>
+                    TOTW
+                </button>
+
+                <button class="card-type-btn" data-type="hero" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#1a0030,#7a20c0)">H</div>
+                    Hero
+                </button>
+
+                <button class="card-type-btn" data-type="tots" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#003030,#00a0a0)">S</div>
+                    TOTS
+                </button>
+
+                <button class="card-type-btn" data-type="icon" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#1a1000,#f0d060)">★</div>
+                    Icon
+                </button>
+
+                <button class="card-type-btn" data-type="motm" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#0a1830,#3060c0)">M</div>
+                    MOTM
+                </button>
+
+                <button class="card-type-btn" data-type="worldcup" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#003893,#ffd700,#009739)">🏆</div>
+                    World Cup
+                </button>
+
+                <button class="card-type-btn" data-type="birthday" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#ff4d94,#ffd700,#7a20c0)">🎂</div>
+                    Birthday
+                </button>
+
+                <button class="card-type-btn" data-type="spillcode" onclick="setCardType(this)">
+                    <div class="type-swatch" style="background:linear-gradient(160deg,#00507a,#0080c0,#f9a825)">💡</div>
+                    Spill The Code
+                </button>
+
+            </div>
+        </div><!-- /Card Design -->
+
+
+        <!-- SECTION: Player Info ----------------------------- -->
+        <div class="control-group">
+            <div class="section-title">Player Info</div>
+            <label>Player Name</label>
+            <!-- oninput fires every keystroke → updateCard() re-renders card -->
+            <input type="text" id="playerName" placeholder="e.g. BELLINGHAM"
+                   oninput="updateCard()" maxlength="20">
+        </div>
+
+        <div class="control-group">
+            <label>Special Ability</label>
+            <input type="text" id="specialAbility" placeholder="e.g. Clinical Finisher"
+                   oninput="updateCard()" maxlength="24">
+        </div>
+
+        <div class="control-group">
+            <label>Position</label>
+            <!-- Selecting GK swaps the stat labels (PAC→DIV etc.) in JS -->
+            <select id="playerPos" onchange="updateCard()">
+                <optgroup label="Goalkeeper">
+                    <option value="GK">GK — Goalkeeper</option>
+                </optgroup>
+                <optgroup label="Defenders">
+                    <option value="CB">CB — Centre Back</option>
+                    <option value="RB">RB — Right Back</option>
+                    <option value="LB">LB — Left Back</option>
+                    <option value="RWB">RWB — Right Wing Back</option>
+                    <option value="LWB">LWB — Left Wing Back</option>
+                    <option value="SW">SW — Sweeper</option>
+                </optgroup>
+                <optgroup label="Midfielders">
+                    <option value="CDM">CDM — Def. Midfielder</option>
+                    <option value="CM">CM — Centre Midfielder</option>
+                    <option value="CAM">CAM — Att. Midfielder</option>
+                    <option value="RM">RM — Right Midfielder</option>
+                    <option value="LM">LM — Left Midfielder</option>
+                </optgroup>
+                <optgroup label="Forwards">
+                    <option value="RW">RW — Right Winger</option>
+                    <option value="LW">LW — Left Winger</option>
+                    <option value="CF">CF — Centre Forward</option>
+                    <option value="ST">ST — Striker</option>
+                    <option value="SS">SS — Second Striker</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- Nationality — custom searchable dropdown built with JS -->
+        <div class="control-group">
+            <label>Nationality</label>
+            <div class="search-wrapper">
+                <input type="text" id="countrySearch" placeholder="Search country..."
+                       autocomplete="off"
+                       oninput="filterList('country')"
+                       onfocus="openList('country')"
+                       onblur="closeListDelay('country')">
+                <button class="clear-btn" onclick="clearSearch('country')">×</button>
+                <!-- JS populates this <ul> with <li> items -->
+                <ul class="dropdown-list" id="countryList"></ul>
+            </div>
+            <!-- Shows the selected flag + country name as a hint below the input -->
+            <div class="hint" id="countryHint">🏳️ Select a nationality</div>
+        </div>
+
+        <!-- Club — same pattern as Nationality above -->
+        <div class="control-group">
+            <label>Club</label>
+            <div class="search-wrapper">
+                <input type="text" id="clubSearch" placeholder="Search club..."
+                       autocomplete="off"
+                       oninput="filterList('club')"
+                       onfocus="openList('club')"
+                       onblur="closeListDelay('club')">
+                <button class="clear-btn" onclick="clearSearch('club')">×</button>
+                <ul class="dropdown-list" id="clubList"></ul>
+            </div>
+            <div class="hint" id="clubHint">⚽ Select a club</div>
+        </div>
+
+        <!-- Player Photo: upload OR live camera capture -->
+        <div class="control-group">
+            <label>Player Photo</label>
+            <div class="photo-btn-row">
+                <div class="photo-upload-area">
+                    <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(event)">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text" id="uploadText">
+                        Upload Photo<br>
+                        <small>PNG, JPG</small>
+                    </div>
+                </div>
+                <button type="button" class="camera-trigger-area" onclick="openCamera()">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">
+                        Take Photo<br>
+                        <small>Use your camera</small>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: Stats ----------------------------------- -->
+        <div class="control-group">
+            <div class="section-title">Stats</div>
+            <!-- JS builds the slider HTML here via renderStats() -->
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <!-- Action buttons: Download + Email + Reset -->
+        <button class="download-btn" onclick="downloadCard()">⬇ Download Card</button>
+        <button class="email-btn" onclick="emailCard()">✉ Email Card</button>
+        <button class="reset-btn" onclick="resetCard()">↺ Reset Card</button>
+
+    </aside><!-- /controls-panel -->
+
+
+    <!-- =====================================================
+         RIGHT PANEL — Live card preview
+         ===================================================== -->
+    <main class="preview-area">
+
+        <div class="preview-label">Live Preview</div>
+
+        <!-- ================================================
+             THE CARD — this <div> is the actual FC card.
+             JS updates its class, text, and child elements
+             to reflect whatever the user has configured.
+             ================================================ -->
+        <div class="fc-card gold-rare" id="fcCard">
+
+            <!-- Decorative balloons — only visible when card type is "birthday" -->
+            <div class="card-balloons" aria-hidden="true">
+                <span class="balloon balloon-1">🎈</span>
+                <span class="balloon balloon-2">🎈</span>
+                <span class="balloon balloon-3">🎈</span>
+            </div>
+
+            <!-- Small label in the top-right e.g. "RARE GOLD" -->
+            <div class="card-badge" id="cardBadge">RARE GOLD</div>
+
+            <!-- Special ability tag — sits near the top, slightly below the
+                 top edge, offset toward the left of center -->
+            <div class="card-special-ability" id="cardSpecialAbility" style="display:none"></div>
+
+            <!-- Top row: [Rating + Position] on left, [Flag + Club] on right -->
+            <div class="card-top">
+
+                <div class="card-left-meta">
+                    <div class="card-rating" id="cardRating">75</div>
+                    <div class="card-position" id="cardPos">ST</div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; align-items:center; gap:4px">
+                    <!-- Flag image; onerror swaps to emoji fallback -->
+                    <img class="card-flag" id="cardFlag" src="" alt="flag"
+                         onerror="this.style.display='none';
+                                  document.getElementById('cardFlagFallback').style.display='flex'">
+                    <div class="card-flag-placeholder" id="cardFlagFallback" style="display:flex">🌍</div>
+                    <div class="card-flag-code" id="cardFlagCode">INT</div>
+
+                    <!-- Club logo image; same onerror fallback pattern -->
+                    <img class="card-club-logo" id="cardClubLogo" src="" alt="club" style="display:none"
+                         onerror="this.style.display='none';
+                                  document.getElementById('cardClubFallback').style.display='flex'">
+                    <div class="card-club-placeholder" id="cardClubFallback" style="display:flex">⚽</div>
+                    <div class="card-club" id="cardClub">CLUB</div>
+                </div>
+
+            </div><!-- /card-top -->
+
+            <!-- Player photo area -->
+            <div class="card-photo-wrap">
+                <!-- Silhouette placeholder shown before upload -->
+                <div class="card-photo-placeholder" id="photoPlaceholder">
+                    <svg viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="16" r="10"/>
+                        <path d="M4 44c0-11 8.95-20 20-20s20 8.95 20 20H4z"/>
+                    </svg>
+                    <span>Upload Photo</span>
+                    <!-- Spill The Code logo — only shown centered when card type is "spillcode" -->
+                    <img class="card-spillcode-logo" src="images/spill_the_code_logo.png" alt="Spill The Code logo">
+                </div>
+                <!-- Actual photo; hidden until user uploads one -->
+                <img id="playerPhoto" src="" alt="Player"
+                     style="display:none; max-height:185px; max-width:100%;">
+            </div>
+
+            <!-- Player name -->
+            <div class="card-name" id="cardName">PLAYER NAME</div>
+
+            <!-- Thin divider line -->
+            <div class="card-divider"></div>
+
+            <!-- 6 stat boxes (PAC/SHO/PAS/DRI/DEF/PHY or GK equivalents)
+                 JS builds this HTML dynamically via renderCardStats() -->
+            <div class="card-stats" id="cardStats"></div>
+
+        </div><!-- /fc-card -->
+
+        <!-- Helper text below the card -->
+        <div style="font-size:12px; color:#8b949e; text-align:center; max-width:300px; line-height:1.6">
+            Select a card type and customize all fields.<br>
+            Stats are averaged to calculate the rating.
+        </div>
+
+    </main><!-- /preview-area -->
+
+</div><!-- /app-layout -->
+
+
+<!-- =========================================================
+     CAMERA MODAL — live webcam capture for the player photo
+     ========================================================= -->
+<div class="camera-modal" id="cameraModal">
+    <div class="camera-modal-inner">
+        <div class="camera-modal-title">Take Player Photo</div>
+        <div class="camera-video-wrap">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" style="display:none"></canvas>
+            <div class="camera-error" id="cameraError" style="display:none">
+                Couldn't access your camera. Check permissions and try again.
+            </div>
+        </div>
+        <div class="camera-controls">
+            <button class="camera-btn cancel" onclick="closeCamera()">Cancel</button>
+            <button class="camera-btn capture" onclick="capturePhoto()">📸 Capture</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+
+    /* -------------------------------------------------------
+       DATA — Countries
+       Each country has: code (for flag URL), flag emoji, name
+       Sorted alphabetically on init
+       ------------------------------------------------------- */
+    const COUNTRIES = [
+        {code:'AR', flag:'🇦🇷', name:'Argentina'},
+        {code:'AU', flag:'🇦🇺', name:'Australia'},
+        {code:'AT', flag:'🇦🇹', name:'Austria'},
+        {code:'BE', flag:'🇧🇪', name:'Belgium'},
+        {code:'BR', flag:'🇧🇷', name:'Brazil'},
+        {code:'CM', flag:'🇨🇲', name:'Cameroon'},
+        {code:'CA', flag:'🇨🇦', name:'Canada'},
+        {code:'CL', flag:'🇨🇱', name:'Chile'},
+        {code:'CN', flag:'🇨🇳', name:'China'},
+        {code:'CO', flag:'🇨🇴', name:'Colombia'},
+        {code:'CR', flag:'🇨🇷', name:'Costa Rica'},
+        {code:'HR', flag:'🇭🇷', name:'Croatia'},
+        {code:'CZ', flag:'🇨🇿', name:'Czech Republic'},
+        {code:'DK', flag:'🇩🇰', name:'Denmark'},
+        {code:'EG', flag:'🇪🇬', name:'Egypt'},
+        {code:'EN', flag:'🏴', name:'England'},
+        {code:'FR', flag:'🇫🇷', name:'France'},
+        {code:'DE', flag:'🇩🇪', name:'Germany'},
+        {code:'GH', flag:'🇬🇭', name:'Ghana'},
+        {code:'GR', flag:'🇬🇷', name:'Greece'},
+        {code:'HU', flag:'🇭🇺', name:'Hungary'},
+        {code:'IR', flag:'🇮🇷', name:'Iran'},
+        {code:'IT', flag:'🇮🇹', name:'Italy'},
+        {code:'CI', flag:'🇨🇮', name:'Ivory Coast'},
+        {code:'JP', flag:'🇯🇵', name:'Japan'},
+        {code:'MX', flag:'🇲🇽', name:'Mexico'},
+        {code:'MA', flag:'🇲🇦', name:'Morocco'},
+        {code:'NL', flag:'🇳🇱', name:'Netherlands'},
+        {code:'NG', flag:'🇳🇬', name:'Nigeria'},
+        {code:'NO', flag:'🇳🇴', name:'Norway'},
+        {code:'PY', flag:'🇵🇾', name:'Paraguay'},
+        {code:'PE', flag:'🇵🇪', name:'Peru'},
+        {code:'PL', flag:'🇵🇱', name:'Poland'},
+        {code:'PT', flag:'🇵🇹', name:'Portugal'},
+        {code:'RO', flag:'🇷🇴', name:'Romania'},
+        {code:'RS', flag:'🇷🇸', name:'Serbia'},
+        {code:'SK', flag:'🇸🇰', name:'Slovakia'},
+        {code:'SI', flag:'🇸🇮', name:'Slovenia'},
+        {code:'SN', flag:'🇸🇳', name:'Senegal'},
+        {code:'ZA', flag:'🇿🇦', name:'South Africa'},
+        {code:'KR', flag:'🇰🇷', name:'South Korea'},
+        {code:'ES', flag:'🇪🇸', name:'Spain'},
+        {code:'SE', flag:'🇸🇪', name:'Sweden'},
+        {code:'CH', flag:'🇨🇭', name:'Switzerland'},
+        {code:'TN', flag:'🇹🇳', name:'Tunisia'},
+        {code:'TR', flag:'🇹🇷', name:'Turkey'},
+        {code:'UA', flag:'🇺🇦', name:'Ukraine'},
+        {code:'US', flag:'🇺🇸', name:'USA'},
+        {code:'UY', flag:'🇺🇾', name:'Uruguay'},
+        {code:'WL', flag:'🏴', name:'Wales'},
+        {code:'SC', flag:'🏴', name:'Scotland'},
+        {code:'RU', flag:'🇷🇺', name:'Russia'},
+        {code:'MK', flag:'🇲🇰', name:'North Macedonia'},
+        {code:'AL', flag:'🇦🇱', name:'Albania'},
+        {code:'EE', flag:'🇪🇪', name:'Estonia'},
+        {code:'LV', flag:'🇱🇻', name:'Latvia'},
+        {code:'LT', flag:'🇱🇹', name:'Lithuania'},
+        {code:'FI', flag:'🇫🇮', name:'Finland'},
+        {code:'IS', flag:'🇮🇸', name:'Iceland'},
+        {code:'IE', flag:'🇮🇪', name:'Ireland'},
+        {code:'JM', flag:'🇯🇲', name:'Jamaica'}
+    ];
+    /* Sort countries alphabetically by name */
+    COUNTRIES.sort((a, b) => a.name.localeCompare(b.name));
+
+
+    /* -------------------------------------------------------
+       DATA — Clubs
+       UNIQUE_CLUBS deduplicates and sorts the list
+       ------------------------------------------------------- */
+    const CLUBS = [
+        'Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea',
+        'Crystal Palace','Everton','Fulham','Ipswich Town','Leicester City','Liverpool',
+        'Manchester City','Manchester United','Newcastle United','Nottingham Forest',
+        'Southampton','Tottenham Hotspur','West Ham United','Wolverhampton Wanderers',
+        'Athletic Club','Atlético Madrid','Barcelona','Celta Vigo','Getafe',
+        'Girona','Las Palmas','Osasuna','Rayo Vallecano','Real Betis','Real Madrid',
+        'Real Sociedad','Sevilla','Valencia','Villarreal',
+        'Bayer Leverkusen','Bayern Munich','Borussia Dortmund','Borussia Mönchengladbach',
+        'Eintracht Frankfurt','Freiburg','Hoffenheim','Leipzig','Mainz','Stuttgart',
+        'Union Berlin','Werder Bremen','Wolfsburg',
+        'AC Milan','Atalanta','Bologna','Fiorentina','Genoa','Inter Milan','Juventus',
+        'Lazio','Lecce','Monza','Napoli','Roma','Udinese',
+        'Brest','Lens','Lille','Lyon','Marseille','Monaco','Montpellier',
+        'Nice','Paris Saint-Germain','Rennes','Strasbourg','Toulouse',
+        'Ajax','Feyenoord','PSV Eindhoven','Sporting CP','Benfica','Porto',
+        'Celtic','Rangers','Club Brugge','Anderlecht','Fenerbahçe','Galatasaray','Besiktas'
+    ];
+    const UNIQUE_CLUBS = [...new Set(CLUBS)].sort();
+
+
+    /* -------------------------------------------------------
+       DATA — Club logo URLs (from Wikimedia Commons)
+       ------------------------------------------------------- */
+    const CLUB_LOGOS = {
+        'Arsenal':                   'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg',
+        'Aston Villa':               'https://upload.wikimedia.org/wikipedia/en/f/f9/Aston_Villa_FC_crest_%282016%29.svg',
+        'Bournemouth':               'https://upload.wikimedia.org/wikipedia/en/e/e5/AFC_Bournemouth_%282013%29.svg',
+        'Brentford':                 'https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg',
+        'Brighton':                  'https://upload.wikimedia.org/wikipedia/en/f/fd/Brighton_%26_Hove_Albion_logo.svg',
+        'Chelsea':                   'https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg',
+        'Crystal Palace':            'https://upload.wikimedia.org/wikipedia/en/a/a2/Crystal_Palace_FC_logo_%282022%29.svg',
+        'Everton':                   'https://upload.wikimedia.org/wikipedia/en/7/7c/Everton_FC_logo.svg',
+        'Fulham':                    'https://upload.wikimedia.org/wikipedia/en/e/eb/Fulham_FC_%28shield%29.svg',
+        'Ipswich Town':              'https://upload.wikimedia.org/wikipedia/en/4/43/Ipswich_Town.svg',
+        'Leicester City':            'https://upload.wikimedia.org/wikipedia/en/2/2d/Leicester_City_crest.svg',
+        'Liverpool':                 'https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg',
+        'Manchester City':           'https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg',
+        'Manchester United':         'https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg',
+        'Newcastle United':          'https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg',
+        'Nottingham Forest':         'https://upload.wikimedia.org/wikipedia/en/e/e5/Nottingham_Forest_F.C._logo.svg',
+        'Southampton':               'https://upload.wikimedia.org/wikipedia/en/c/c9/FC_Southampton.svg',
+        'Tottenham Hotspur':         'https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg',
+        'West Ham United':           'https://upload.wikimedia.org/wikipedia/en/c/c2/West_Ham_United_FC_logo.svg',
+        'Wolverhampton Wanderers':   'https://upload.wikimedia.org/wikipedia/en/f/fc/Wolverhampton_Wanderers.svg',
+        'Athletic Club':             'https://upload.wikimedia.org/wikipedia/en/9/98/Club_Athletic_de_Bilbao_logo.svg',
+        'Atlético Madrid':           'https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_de_madrid_2017_logo.svg',
+        'Barcelona':                 'https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg',
+        'Real Madrid':               'https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg',
+        'Sevilla':                   'https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg',
+        'Real Betis':                'https://upload.wikimedia.org/wikipedia/en/1/13/Real_betis_logo.svg',
+        'Valencia':                  'https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg',
+        'Villarreal':                'https://upload.wikimedia.org/wikipedia/en/b/b9/Villarreal_CF_logo-en.svg',
+        'Real Sociedad':             'https://upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg',
+        'Celta Vigo':                'https://upload.wikimedia.org/wikipedia/en/1/12/Celta_de_Vigo_logo.svg',
+        'Getafe':                    'https://upload.wikimedia.org/wikipedia/en/0/01/Getafe_CF.svg',
+        'Girona':                    'https://upload.wikimedia.org/wikipedia/en/6/66/Girona_FC.svg',
+        'Osasuna':                   'https://upload.wikimedia.org/wikipedia/en/d/db/Osasuna_logo.svg',
+        'Rayo Vallecano':            'https://upload.wikimedia.org/wikipedia/en/2/2f/Rayo_Vallecano_logo.svg',
+        'Las Palmas':                'https://upload.wikimedia.org/wikipedia/en/7/7b/UD_Las_Palmas_logo.svg',
+        'Bayern Munich':             'https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%E2%80%932017%29.svg',
+        'Borussia Dortmund':         'https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg',
+        'Bayer Leverkusen':          'https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg',
+        'Leipzig':                   'https://upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg',
+        'Eintracht Frankfurt':       'https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg',
+        'Borussia Mönchengladbach':  'https://upload.wikimedia.org/wikipedia/commons/8/81/Borussia_M%C3%B6nchengladbach_logo.svg',
+        'Stuttgart':                 'https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg',
+        'Wolfsburg':                 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo-VfL-Wolfsburg.svg',
+        'Werder Bremen':             'https://upload.wikimedia.org/wikipedia/commons/b/be/SV-Werder-Bremen-Logo.svg',
+        'Freiburg':                  'https://upload.wikimedia.org/wikipedia/de/f/f7/SC_Freiburg_Logo.svg',
+        'Hoffenheim':                'https://upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg',
+        'Mainz':                     'https://upload.wikimedia.org/wikipedia/commons/9/9e/Logo_Mainz_05.svg',
+        'Union Berlin':              'https://upload.wikimedia.org/wikipedia/commons/4/44/1._FC_Union_Berlin_Logo.svg',
+        'Inter Milan':               'https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg',
+        'AC Milan':                  'https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg',
+        'Juventus':                  'https://upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_icon_%28black%29.svg',
+        'Napoli':                    'https://upload.wikimedia.org/wikipedia/commons/2/2d/SSC_Napoli_Badge.svg',
+        'Roma':                      'https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282013%29.svg',
+        'Lazio':                     'https://upload.wikimedia.org/wikipedia/en/7/71/SS_Lazio_Badge.svg',
+        'Atalanta':                  'https://upload.wikimedia.org/wikipedia/en/6/66/AtalantaBC.svg',
+        'Fiorentina':                'https://upload.wikimedia.org/wikipedia/commons/a/a4/ACF_Fiorentina.svg',
+        'Bologna':                   'https://upload.wikimedia.org/wikipedia/commons/8/8a/Bologna_FC_1909_Logo.svg',
+        'Udinese':                   'https://upload.wikimedia.org/wikipedia/commons/e/e6/Udinese_Calcio_logo.svg',
+        'Genoa':                     'https://upload.wikimedia.org/wikipedia/commons/e/e8/Genoa_CFC_logo.svg',
+        'Lecce':                     'https://upload.wikimedia.org/wikipedia/commons/f/f5/US_Lecce_logo.svg',
+        'Monza':                     'https://upload.wikimedia.org/wikipedia/en/2/2e/AC_Monza_logo.svg',
+        'Paris Saint-Germain':       'https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg',
+        'Monaco':                    'https://upload.wikimedia.org/wikipedia/en/e/ea/AS_Monaco_FC.svg',
+        'Marseille':                 'https://upload.wikimedia.org/wikipedia/commons/d/d8/Olympique_Marseille_logo.svg',
+        'Lyon':                      'https://upload.wikimedia.org/wikipedia/en/a/a4/Olympique_Lyonnais_%28logo%29.svg',
+        'Lille':                     'https://upload.wikimedia.org/wikipedia/en/3/30/LOSC_Lille_2011_logo.svg',
+        'Nice':                      'https://upload.wikimedia.org/wikipedia/en/4/4d/OGC_Nice_logo.svg',
+        'Rennes':                    'https://upload.wikimedia.org/wikipedia/en/6/6c/Stade_Rennais_FC.svg',
+        'Lens':                      'https://upload.wikimedia.org/wikipedia/en/7/72/RC_Lens_logo.svg',
+        'Brest':                     'https://upload.wikimedia.org/wikipedia/en/7/79/Stade_Brestois_29_logo.svg',
+        'Montpellier':               'https://upload.wikimedia.org/wikipedia/commons/7/72/Montpellier_H%C3%A9rault_SC_logo.svg',
+        'Strasbourg':                'https://upload.wikimedia.org/wikipedia/en/8/8f/RC_Strasbourg_logo.svg',
+        'Toulouse':                  'https://upload.wikimedia.org/wikipedia/en/6/6e/Toulouse_FC_logo.svg',
+        'Ajax':                      'https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg',
+        'PSV Eindhoven':             'https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg',
+        'Feyenoord':                 'https://upload.wikimedia.org/wikipedia/en/f/f1/Feyenoord_logo.svg',
+        'Benfica':                   'https://upload.wikimedia.org/wikipedia/en/f/f0/FC_Benfica_logo.svg',
+        'Porto':                     'https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg',
+        'Sporting CP':               'https://upload.wikimedia.org/wikipedia/en/f/f8/Sporting_CP_logo.svg',
+        'Celtic':                    'https://upload.wikimedia.org/wikipedia/en/3/35/Celtic_FC.svg',
+        'Rangers':                   'https://upload.wikimedia.org/wikipedia/en/f/f2/Rangers_FC.svg',
+        'Club Brugge':               'https://upload.wikimedia.org/wikipedia/en/5/5c/Club_Brugge_KV_logo.svg',
+        'Anderlecht':                'https://upload.wikimedia.org/wikipedia/en/e/e8/R.S.C._Anderlecht_logo.svg',
+        'Fenerbahçe':                'https://upload.wikimedia.org/wikipedia/en/a/a3/Fenerbah%C3%A7e_SK.svg',
+        'Galatasaray':               'https://upload.wikimedia.org/wikipedia/en/1/1f/Galatasaray_S.K._Logo.svg',
+        'Besiktas':                  'https://upload.wikimedia.org/wikipedia/en/9/96/Be%C5%9Fikta%C5%9F_JK_logo.svg',
+    };
+
+
+    /* -------------------------------------------------------
+       DATA — Card type label text shown in the badge
+       ------------------------------------------------------- */
+    const CARD_LABELS = {
+        'gold-rare':    'RARE GOLD',
+        'gold-common':  'GOLD',
+        'silver-common':'SILVER',
+        'bronze-common':'BRONZE',
+        'totw':         'INFORM',
+        'hero':         'HERO',
+        'tots':         'TOTS',
+        'icon':         'ICON',
+        'motm':         'MAN OF THE MATCH',
+        'worldcup':     'WORLD CUP',
+        'birthday':     'BIRTHDAY',
+        'spillcode':    'SPILL THE CODE'
+    };
+
+
+    /* -------------------------------------------------------
+       DATA — Stat key sets
+       GK uses completely different attributes than outfield
+       ------------------------------------------------------- */
+    const OUTFIELD_STATS = ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'];
+    const GK_STATS       = ['DIV', 'HAN', 'KIC', 'REF', 'SPD', 'POS'];
+
+
+    /* -------------------------------------------------------
+       STATE — Single source of truth for the card
+       All inputs update this object; updateCard() reads it
+       ------------------------------------------------------- */
+    let state = {
+        cardType: 'gold-rare',
+        name:     '',
+        pos:      'ST',
+        ability:  '',     // special ability text, or ''
+        country:  null,   // { code, name } or null
+        club:     null,   // string or null
+        photo:    null,   // base64 data URL or null
+        stats: { PAC:75, SHO:75, PAS:75, DRI:75, DEF:75, PHY:75 }
+    };
+
+    /* Camera stream handle, so we can stop it when done */
+    let cameraStream = null;
+
+
+    /* -------------------------------------------------------
+       INIT — Runs once when the page loads
+       ------------------------------------------------------- */
+    function init() {
+        renderStats();
+        renderCountryList(COUNTRIES);
+        renderClubList(UNIQUE_CLUBS);
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       HELPER — Returns the correct stat keys for current position
+       ------------------------------------------------------- */
+    function getStatKeys() {
+        return state.pos === 'GK' ? GK_STATS : OUTFIELD_STATS;
+    }
+
+
+    /* -------------------------------------------------------
+       RENDER — Builds the slider controls HTML for the stats panel
+       Called on init and whenever position changes
+       ------------------------------------------------------- */
+    function renderStats() {
+        const keys = getStatKeys();
+        const grid = document.getElementById('statsGrid');
+        grid.innerHTML = '';
+
+        keys.forEach(k => {
+            const v = state.stats[k] ?? 75;
+            grid.innerHTML += `
+                <div class="control-group" style="margin-bottom:0">
+                    <label>${k}</label>
+                    <div class="stat-input-wrap">
+                        <input type="range" min="1" max="99" value="${v}" step="1"
+                               oninput="setStat('${k}', this.value)">
+                        <span class="stat-val" id="sv_${k}">${v}</span>
+                    </div>
+                </div>`;
+        });
+
+        renderCardStats();
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — Slider moved: update state + card
+       ------------------------------------------------------- */
+    function setStat(k, v) {
+        v = Math.round(Number(v));
+        state.stats[k] = v;
+        document.getElementById('sv_' + k).textContent = v;
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       CALCULATE — Average of all 6 stats → OVR rating
+       ------------------------------------------------------- */
+    function avgRating() {
+        const keys = getStatKeys();
+        const total = keys.reduce((sum, k) => sum + (state.stats[k] ?? 75), 0);
+        return Math.round(total / keys.length);
+    }
+
+
+    /* -------------------------------------------------------
+       RENDER — Builds the 6 stat boxes on the card itself
+       ------------------------------------------------------- */
+    function renderCardStats() {
+        const keys = getStatKeys();
+        const el = document.getElementById('cardStats');
+        if (!el) return;
+
+        el.innerHTML = keys.map(k => `
+            <div class="card-stat-item">
+                <span class="card-stat-val">${state.stats[k] ?? 75}</span>
+                <span class="card-stat-lbl">${k}</span>
+            </div>`).join('');
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — Card type button clicked
+       Removes 'active' from all buttons, adds to clicked one,
+       swaps the CSS class on the card div
+       ------------------------------------------------------- */
+    function setCardType(btn) {
+        document.querySelectorAll('.card-type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        state.cardType = btn.dataset.type;
+        document.getElementById('fcCard').className = 'fc-card ' + state.cardType;
+        document.getElementById('cardBadge').textContent = CARD_LABELS[state.cardType] || '';
+
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       HELPER — Convert country code to flag URL format
+       England/Wales/Scotland need special codes
+       ------------------------------------------------------- */
+    function getFlagCdnCode(code) {
+        const map = { en:'gb-eng', wl:'gb-wls', sc:'gb-sct' };
+        return map[code.toLowerCase()] || code.toLowerCase();
+    }
+
+
+    /* -------------------------------------------------------
+       RENDER — Builds the country dropdown <li> items
+       ------------------------------------------------------- */
+    function renderCountryList(list) {
+        document.getElementById('countryList').innerHTML = list.map(c => `
+            <li onclick="selectCountry('${c.code}', '${c.name}')">
+                <img src="https://flagcdn.com/20x15/${getFlagCdnCode(c.code)}.png"
+                     style="height:13px; border-radius:2px; flex-shrink:0" alt="">
+                ${c.name}
+            </li>`).join('');
+    }
+
+
+    /* -------------------------------------------------------
+       RENDER — Builds the club dropdown <li> items
+       Shows logo image if available, otherwise a football emoji
+       ------------------------------------------------------- */
+    function renderClubList(list) {
+        document.getElementById('clubList').innerHTML = list.map(c => {
+            const logo = CLUB_LOGOS[c];
+            const icon = logo
+                ? `<img src="${logo}" style="height:18px; width:18px; object-fit:contain; flex-shrink:0" alt="">`
+                : '⚽';
+            return `<li onclick="selectClub('${c.replace(/'/g, "\\'")}')">${icon} ${c}</li>`;
+        }).join('');
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — User types in the search box
+       Filters the relevant list to matching items
+       ------------------------------------------------------- */
+    function filterList(type) {
+        if (type === 'country') {
+            const q = document.getElementById('countrySearch').value.toLowerCase();
+            renderCountryList(COUNTRIES.filter(c => c.name.toLowerCase().includes(q)));
+            openList('country');
+        } else {
+            const q = document.getElementById('clubSearch').value.toLowerCase();
+            renderClubList(UNIQUE_CLUBS.filter(c => c.toLowerCase().includes(q)));
+            openList('club');
+        }
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — Open/close the dropdown list
+       closeListDelay uses setTimeout so clicking an <li>
+       fires its onclick before the list disappears
+       ------------------------------------------------------- */
+    function openList(type) {
+        document.getElementById(type + 'List').classList.add('open');
+    }
+
+    function closeListDelay(type) {
+        setTimeout(() => document.getElementById(type + 'List').classList.remove('open'), 200);
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — User picks a country from the dropdown
+       ------------------------------------------------------- */
+    function selectCountry(code, name) {
+        state.country = { code, name };
+        document.getElementById('countrySearch').value = name;
+        document.getElementById('countryHint').innerHTML =
+            `<img src="https://flagcdn.com/20x15/${getFlagCdnCode(code)}.png"
+                  style="height:13px; border-radius:2px; vertical-align:middle; margin-right:4px">
+             ${name}`;
+        document.getElementById('countryList').classList.remove('open');
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — User picks a club from the dropdown
+       ------------------------------------------------------- */
+    function selectClub(name) {
+        state.club = name;
+        document.getElementById('clubSearch').value = name;
+
+        const logo = CLUB_LOGOS[name];
+        document.getElementById('clubHint').innerHTML = logo
+            ? `<img src="${logo}" style="height:16px; object-fit:contain; vertical-align:middle; margin-right:4px"> ${name}`
+            : '⚽ ' + name;
+
+        document.getElementById('clubList').classList.remove('open');
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — Clear button (×) clicked on a search input
+       Resets that field back to its empty/placeholder state
+       ------------------------------------------------------- */
+    function clearSearch(type) {
+        if (type === 'country') {
+            state.country = null;
+            document.getElementById('countrySearch').value = '';
+            document.getElementById('countryHint').textContent = '🏳️ Select a nationality';
+            renderCountryList(COUNTRIES);
+            document.getElementById('cardFlag').src = '';
+            document.getElementById('cardFlag').style.display = 'none';
+            document.getElementById('cardFlagFallback').style.display = 'flex';
+        } else {
+            state.club = '';
+            document.getElementById('clubSearch').value = '';
+            document.getElementById('clubHint').textContent = '⚽ Select a club';
+            renderClubList(UNIQUE_CLUBS);
+            document.getElementById('cardClubLogo').src = '';
+            document.getElementById('cardClubLogo').style.display = 'none';
+            document.getElementById('cardClubFallback').style.display = 'flex';
+        }
+        updateCard();
+    }
+
+
+    /* -------------------------------------------------------
+       EVENT — User uploads a photo
+       FileReader converts the image to a base64 string so it
+       can be used as an <img> src without a server
+       ------------------------------------------------------- */
+    function handlePhoto(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+            state.photo = ev.target.result; // base64 data URL
+            applyPhotoToCard();
+            document.getElementById('uploadText').innerHTML = '✓ ' + file.name;
+        };
+        reader.readAsDataURL(file);
+    }
+
+
+    /* -------------------------------------------------------
+       HELPER — Pushes state.photo into the card's <img>
+       Shared by both the upload path and the camera path
+       ------------------------------------------------------- */
+    function applyPhotoToCard() {
+        document.getElementById('playerPhoto').src = state.photo;
+        document.getElementById('playerPhoto').style.display = 'block';
+        document.getElementById('photoPlaceholder').style.display = 'none';
+    }
+
+
+    /* -------------------------------------------------------
+       CAMERA — Open the live capture modal and start the stream
+       ------------------------------------------------------- */
+    async function openCamera() {
+        const modal = document.getElementById('cameraModal');
+        const video = document.getElementById('cameraVideo');
+        const errorBox = document.getElementById('cameraError');
+
+        modal.classList.add('open');
+        errorBox.style.display = 'none';
+        video.style.display = 'block';
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user' },
+                audio: false
+            });
+            video.srcObject = cameraStream;
+        } catch (err) {
+            video.style.display = 'none';
+            errorBox.style.display = 'flex';
+        }
+    }
+
+
+    /* -------------------------------------------------------
+       CAMERA — Stop the stream and hide the modal
+       ------------------------------------------------------- */
+    function closeCamera() {
+        const modal = document.getElementById('cameraModal');
+        modal.classList.remove('open');
+
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+    }
+
+
+    /* -------------------------------------------------------
+       CAMERA — Grab the current video frame onto a canvas,
+       convert it to a data URL, and use it as the player photo
+       ------------------------------------------------------- */
+    function capturePhoto() {
+        const video  = document.getElementById('cameraVideo');
+        const canvas = document.getElementById('cameraCanvas');
+
+        if (!video.videoWidth) return; // stream not ready yet
+
+        canvas.width  = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        state.photo = canvas.toDataURL('image/png');
+        applyPhotoToCard();
+        document.getElementById('uploadText').innerHTML = '✓ Photo captured';
+
+        closeCamera();
+    }
+
+
+    /* -------------------------------------------------------
+       CORE — updateCard()
+       Called every time any input changes.
+       Reads the current state and updates every part of the card.
+       ------------------------------------------------------- */
+    function updateCard() {
+        /* Read name and position from inputs */
+        state.name = document.getElementById('playerName').value.toUpperCase() || 'PLAYER NAME';
+        state.pos  = document.getElementById('playerPos').value;
+
+        /* If position type changed (GK ↔ outfield), reset stats and re-render sliders */
+        const wasGK = Object.keys(state.stats).includes('DIV');
+        const isGK  = state.pos === 'GK';
+        if (wasGK !== isGK) {
+            state.stats = isGK
+                ? { DIV:75, HAN:75, KIC:75, REF:75, SPD:75, POS:75 }
+                : { PAC:75, SHO:75, PAS:75, DRI:75, DEF:75, PHY:75 };
+            renderStats();
+        }
+
+        /* Update name, position, and rating number */
+        document.getElementById('cardName').textContent   = state.name;
+        document.getElementById('cardPos').textContent    = state.pos;
+        document.getElementById('cardRating').textContent = avgRating();
+
+        /* Update special ability tag — hidden entirely if left blank */
+        state.ability = document.getElementById('specialAbility').value.trim();
+        const abilityEl = document.getElementById('cardSpecialAbility');
+        if (state.ability) {
+            abilityEl.textContent = '★ ' + state.ability.toUpperCase();
+            abilityEl.style.display = 'block';
+        } else {
+            abilityEl.style.display = 'none';
+        }
+
+        /* Update flag — show image if country selected, emoji fallback otherwise */
+        const flagImg = document.getElementById('cardFlag');
+        const flagFb  = document.getElementById('cardFlagFallback');
+        if (state.country) {
+            flagImg.src = `https://flagcdn.com/40x30/${getFlagCdnCode(state.country.code)}.png`;
+            flagImg.style.display = 'block';
+            flagFb.style.display  = 'none';
+        } else {
+            flagImg.src = '';
+            flagImg.style.display = 'none';
+            flagFb.style.display  = 'flex';
+            flagFb.textContent    = '🌍';
+        }
+        document.getElementById('cardFlagCode').textContent = state.country ? state.country.code : 'INT';
+
+        /* Update club name text (truncate if too long) */
+        const club = state.club || 'CLUB';
+        document.getElementById('cardClub').textContent =
+            club.length > 12 ? club.substring(0, 12) + '…' : club;
+
+        /* Update club logo — show SVG if available, emoji fallback otherwise */
+        const clubLogoEl = document.getElementById('cardClubLogo');
+        const clubFbEl   = document.getElementById('cardClubFallback');
+        const logoUrl    = CLUB_LOGOS[state.club];
+        if (logoUrl) {
+            clubLogoEl.src = logoUrl;
+            clubLogoEl.style.display = 'block';
+            clubFbEl.style.display   = 'none';
+        } else {
+            clubLogoEl.src = '';
+            clubLogoEl.style.display = 'none';
+            clubFbEl.style.display   = 'flex';
+        }
+
+        /* Rebuild the 6 stat boxes at the bottom of the card */
+        renderCardStats();
+    }
+
+
+    /* -------------------------------------------------------
+       ACTION — Download the card as a PNG image
+       html2canvas takes a screenshot of the card <div> at 3×
+       resolution for sharpness, then triggers a file download
+       ------------------------------------------------------- */
+    function downloadCard() {
+        const card = document.getElementById('fcCard');
+        if (window.html2canvas) {
+            html2canvas(card, { backgroundColor: null, scale: 3 }).then(canvas => {
+                const a = document.createElement('a');
+                a.href     = canvas.toDataURL('image/png');
+                a.download = (state.name || 'fc26') + '-card.png';
+                a.click();
+            });
+        } else {
+            alert('Right-click the card and save as image, or take a screenshot.');
+        }
+    }
+
+
+    /* -------------------------------------------------------
+       ACTION — Email the card
+       Renders the card to an image, then tries the best
+       available way to get it into an email:
+         1) Web Share API with a file (mobile/desktop browsers
+            that support it) — this lets the user pick "Mail"
+            from their native share sheet with the image
+            attached automatically.
+         2) Fallback — browsers can't attach files to a
+            mailto: link for security reasons, so instead we
+            download the image and open a pre-filled email
+            draft asking the user to attach the file that was
+            just saved to their device.
+       ------------------------------------------------------- */
+    function emailCard() {
+        const card = document.getElementById('fcCard');
+        if (!window.html2canvas) {
+            alert('Right-click the card and save as image, or take a screenshot, then attach it to your email.');
+            return;
+        }
+
+        html2canvas(card, { backgroundColor: null, scale: 3 }).then(canvas => {
+            const fileName = (state.name || 'fc26') + '-card.png';
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    alert('Could not generate the card image. Please try downloading it instead.');
+                    return;
+                }
+
+                const file = new File([blob], fileName, { type: 'image/png' });
+                const shareData = {
+                    files: [file],
+                    title: 'My FC 26 Card',
+                    text: `Check out my custom FC 26 card for ${state.name || 'my player'}!`
+                };
+
+                // Preferred path: native share sheet, lets the user pick their
+                // Mail app with the card image already attached.
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share(shareData);
+                        return;
+                    } catch (err) {
+                        // User cancelled the share sheet — do nothing further.
+                        if (err && err.name === 'AbortError') return;
+                        // Otherwise fall through to the mailto fallback below.
+                    }
+                }
+
+                // Fallback: download the card, then open a pre-filled email
+                // draft. Browsers block attaching files via mailto: links,
+                // so the user attaches the downloaded image themselves.
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = fileName;
+                a.click();
+
+                const subject = encodeURIComponent(`My FC 26 Card${state.name ? ' - ' + state.name : ''}`);
+                const body = encodeURIComponent(
+                    `Check out my custom FC 26 card!\n\n` +
+                    `The card image ("${fileName}") has just been downloaded to your device — ` +
+                    `attach it to this email before sending.`
+                );
+
+                setTimeout(() => {
+                    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+                }, 300);
+            }, 'image/png');
+        });
+    }
+
+
+    /* -------------------------------------------------------
+       ACTION — Reset the whole builder back to defaults
+       Clears state, form inputs, dropdown hints, and photo
+       ------------------------------------------------------- */
+    function resetCard() {
+        // Stop the camera if it's somehow still running
+        closeCamera();
+
+        // Reset the state object
+        state = {
+            cardType: 'gold-rare',
+            name:     '',
+            pos:      'ST',
+            ability:  '',
+            country:  null,
+            club:     null,
+            photo:    null,
+            stats: { PAC:75, SHO:75, PAS:75, DRI:75, DEF:75, PHY:75 }
+        };
+
+        // Reset card type buttons
+        document.querySelectorAll('.card-type-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.card-type-btn[data-type="gold-rare"]').classList.add('active');
+        document.getElementById('fcCard').className = 'fc-card gold-rare';
+        document.getElementById('cardBadge').textContent = CARD_LABELS['gold-rare'];
+
+        // Reset player info inputs
+        document.getElementById('playerName').value = '';
+        document.getElementById('specialAbility').value = '';
+        document.getElementById('playerPos').value  = 'ST';
+
+        // Reset nationality + club search fields
+        document.getElementById('countrySearch').value = '';
+        document.getElementById('countryHint').textContent = '🏳️ Select a nationality';
+        renderCountryList(COUNTRIES);
+        document.getElementById('clubSearch').value = '';
+        document.getElementById('clubHint').textContent = '⚽ Select a club';
+        renderClubList(UNIQUE_CLUBS);
+
+        // Reset photo
+        document.getElementById('photoFile').value = '';
+        document.getElementById('uploadText').innerHTML = 'Upload Photo<br><small>PNG, JPG</small>';
+        document.getElementById('playerPhoto').src = '';
+        document.getElementById('playerPhoto').style.display = 'none';
+        document.getElementById('photoPlaceholder').style.display = 'flex';
+
+        // Re-render stats sliders + card
+        renderStats();
+        updateCard();
+    }
+
+
+    /* Run init when the page loads */
+    init();
+
+</script>
+
+<!-- html2canvas: screenshots a DOM element and returns a canvas
+     Must be loaded AFTER the main script so window.html2canvas
+     is set before any download attempt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>

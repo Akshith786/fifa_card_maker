@@ -1,0 +1,1453 @@
+/* =========================================================
+   EA FC 26 Card Creator — Stylesheet
+   =========================================================
+   TABLE OF CONTENTS
+   1.  Reset & Root Variables
+   2.  Body
+   3.  Header
+   4.  App Layout (two-column grid)
+   5.  Left Panel — Controls
+   6.  Section Titles & Labels
+   7.  Inputs & Selects
+   8.  Search Wrapper & Dropdown
+   9.  Stat Sliders
+   10. Photo Upload Area
+   11. Card Type Buttons
+   12. Download & Reset Buttons
+   13. Right Panel — Preview Area
+   14. The FC Card (base styles)
+   15. Card Type Themes (colors per card type)
+   16. Card Inner Elements
+   17. Shimmer Animation
+   18. Camera Modal
+   19. Scrollbar & Utilities
+   20. Responsive (mobile)
+   21. Guessing Game Page
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. RESET & ROOT VARIABLES
+   - Removes default browser margin/padding from everything
+   - Defines reusable color constants used throughout
+   --------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Gold shades — used on card backgrounds and accents */
+    --gold-primary: #c9a227;
+    --gold-light:   #f0d060;
+    --gold-dark:    #8a6a00;
+
+    /* Other card color themes */
+    --silver-primary: #a0a9b8;
+    --bronze-primary: #a0522d;
+    --black-card:     #0a0a0f;
+    --totw-bg:        #1a1a2e;
+    --purple-card:    #4a0080;
+    --teal-card:      #006666;
+
+    /* Page & panel backgrounds */
+    --page-bg:    #0d1117;
+    --panel-bg:   #161b22;
+    --panel-border: #30363d;
+
+    /* Text colors */
+    --text-primary:   #e6edf3;
+    --text-secondary: #8b949e;
+    --accent:         #f0d060;
+
+    /* Input field colors */
+    --input-bg:     #0d1117;
+    --input-border: #30363d;
+    --input-focus:  #c9a227;
+}
+
+
+/* ---------------------------------------------------------
+   2. BODY
+   - Sets the global font and dark background
+   --------------------------------------------------------- */
+body {
+    font-family: 'Barlow Condensed', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+}
+
+
+/* ---------------------------------------------------------
+   3. HEADER
+   - Centered brand block: big "Spill The Code" logo on top,
+     smaller "Ultimate FIFA Card Maker" subtitle underneath
+   --------------------------------------------------------- */
+.header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 26px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: center;
+}
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Spill The Code logo shown in both top corners of the header */
+.header-logo {
+    height: 76px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+/* Right-hand cluster: nav link + logo */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* Link over to the Guessing Game page */
+.nav-link {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 1px solid var(--gold-primary);
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+    background: rgba(201, 162, 39, 0.12);
+    border-color: var(--gold-light);
+}
+
+/* Main logo — "Spill The Code" — big and bold */
+.brand-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: var(--gold-light);
+    text-shadow: 0 2px 16px rgba(240, 208, 96, 0.35);
+}
+
+/* The word "The" inside the logo is white instead of gold */
+.brand-logo span {
+    color: #fff;
+}
+
+/* Subtitle — "Ultimate FIFA Card Maker" — smaller, muted */
+.app-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.app-subtitle span {
+    color: var(--gold-primary);
+}
+
+
+/* ---------------------------------------------------------
+   4. APP LAYOUT
+   - Two-column grid: left panel (380px) + right preview
+   - calc(100vh - 65px) fills the screen below the header
+   --------------------------------------------------------- */
+.app-layout {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    min-height: calc(100vh - 65px);
+}
+
+
+/* ---------------------------------------------------------
+   5. LEFT PANEL — CONTROLS
+   - Scrollable sidebar containing all the form controls
+   --------------------------------------------------------- */
+.controls-panel {
+    background: var(--panel-bg);
+    border-right: 1px solid var(--panel-border);
+    padding: 30px;
+    overflow-y: auto;
+    max-height: calc(100vh - 105px);
+    font-size: 17px;
+}
+
+
+/* ---------------------------------------------------------
+   6. SECTION TITLES & LABELS
+   --------------------------------------------------------- */
+.section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.control-group {
+    margin-bottom: 24px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   7. INPUTS & SELECTS
+   - Shared dark styling for text inputs and dropdowns
+   --------------------------------------------------------- */
+.control-group input[type="text"],
+.control-group select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 23px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Gold border glow when focused */
+.control-group input[type="text"]:focus,
+.control-group select:focus {
+    border-color: var(--input-focus);
+}
+
+/* Dark background for <option> items inside <select> */
+.control-group select option {
+    background: #1a1a2e;
+}
+
+
+/* ---------------------------------------------------------
+   8. SEARCH WRAPPER & DROPDOWN
+   - Custom searchable dropdown for Country and Club
+   - The list is hidden by default; .open class shows it
+   --------------------------------------------------------- */
+.search-wrapper {
+    position: relative;
+}
+
+/* Extra right padding so text doesn't overlap the × button */
+.search-wrapper input {
+    padding-right: 36px;
+}
+
+/* The × clear button sits inside the input on the right */
+.search-wrapper .clear-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: none; /* hidden when input is empty */
+}
+
+/* Show × button only when input has text (placeholder hidden = user typed) */
+.search-wrapper input:not(:placeholder-shown) ~ .clear-btn {
+    display: block;
+}
+
+/* The pop-up list of options */
+.dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1a1a2e;
+    border: 1px solid var(--input-focus);
+    border-radius: 6px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none; /* hidden by default */
+}
+
+/* .open class is added by JS to show the list */
+.dropdown-list.open {
+    display: block;
+}
+
+.dropdown-list li {
+    list-style: none;
+    padding: 20px 34px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+/* Gold highlight on hover */
+.dropdown-list li:hover {
+    background: rgba(201, 162, 39, 0.15);
+    color: var(--gold-light);
+}
+
+
+/* ---------------------------------------------------------
+   9. STAT SLIDERS
+   - Two-column grid of range sliders + numeric value labels
+   --------------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The range slider track */
+.stat-input-wrap input[type="range"] {
+    flex: 1;
+    height: 4px;
+    accent-color: var(--gold-primary); /* colors the slider thumb & fill */
+    cursor: pointer;
+}
+
+/* The number shown next to the slider (e.g. "85") */
+.stat-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--gold-light);
+    min-width: 30px;
+    text-align: right;
+}
+
+
+/* ---------------------------------------------------------
+   10. PHOTO UPLOAD AREA
+   - Two side-by-side boxes: upload from disk, or open the camera
+   - The actual <input type="file"> is invisible (opacity:0)
+     and stretched over the whole box so clicking anywhere works
+   --------------------------------------------------------- */
+.photo-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.photo-upload-area,
+.camera-trigger-area {
+    border: 2px dashed var(--input-border);
+    border-radius: 8px;
+    padding: 26px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+    background: #0d1117;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--text-primary);
+}
+
+.photo-upload-area:hover,
+.camera-trigger-area:hover {
+    border-color: var(--gold-primary);
+    background: rgba(201, 162, 39, 0.05);
+}
+
+/* camera-trigger-area is a <button>, reset default button styling */
+.camera-trigger-area {
+    border-style: dashed;
+    width: 100%;
+    display: block;
+}
+
+/* Invisible file input stretched over the whole upload box */
+.photo-upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;       /* shorthand for top/right/bottom/left: 0 */
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.upload-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+
+/* ---------------------------------------------------------
+   11. CARD TYPE BUTTONS
+   - 3-column grid of small buttons (Gold, Silver, TOTW…)
+   - Each has a color swatch preview inside
+   --------------------------------------------------------- */
+.card-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.card-type-btn {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 22px 18px;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    background: #0d1117;
+    color: var(--text-primary);
+}
+
+.card-type-btn:hover {
+    border-color: var(--gold-primary);
+}
+
+/* The currently selected card type gets a bright gold border */
+.card-type-btn.active {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+}
+
+/* Small gradient rectangle showing the card's color */
+.card-type-btn .type-swatch {
+    width: 32px;
+    height: 40px;
+    border-radius: 4px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   12. DOWNLOAD, EMAIL & RESET BUTTONS
+   --------------------------------------------------------- */
+.download-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: linear-gradient(135deg, #c9a227, #f0d060);
+    color: #0d1117;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.download-btn:hover {
+    opacity: 0.9;
+}
+
+/* Email button — sits right under Download, gold outline so it
+   reads as a secondary-but-related action to the solid gold
+   download button above it */
+.email-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    background: transparent;
+    color: var(--gold-light);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.email-btn:hover {
+    background: rgba(201, 162, 39, 0.12);
+    border-color: var(--gold-light);
+}
+
+/* Reset button — quieter outline style so it doesn't compete
+   visually with the gold "Download" action */
+.reset-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.reset-btn:hover {
+    border-color: #e5484d;
+    color: #e5484d;
+}
+
+
+/* ---------------------------------------------------------
+   13. RIGHT PANEL — PREVIEW AREA
+   - Dark radial gradient background with subtle dot pattern
+   - The ::before pseudo-element adds the dot texture via
+     an inline SVG encoded as a data URL
+   --------------------------------------------------------- */
+.preview-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 24px;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d1117 70%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle repeating plus-sign dot pattern overlay */
+.preview-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.preview-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   14. THE FC CARD — BASE STYLES
+   - This <div> IS the card. Width is bumped up to 340px
+     (from the original 280px) for a bigger, bolder preview.
+   - position:relative allows absolute children (badge, shimmer)
+   --------------------------------------------------------- */
+.fc-card {
+    width: 340px;
+    border-radius: 14px;
+    padding: 24px 22px 22px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: 'Barlow Condensed', sans-serif;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+/* Subtle lift effect when you hover the card */
+.fc-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ---------------------------------------------------------
+   15. CARD TYPE THEMES
+   - Each type has a unique gradient + colored glow shadow
+   - JS adds/removes these classes when you pick a card type
+   --------------------------------------------------------- */
+.fc-card.gold-common {
+    background: linear-gradient(160deg, #8a6a00 0%, #c9a227 40%, #f0d060 70%, #c9a227 100%);
+    color: #3a2800;
+    box-shadow: 0 8px 40px rgba(201, 162, 39, 0.4);
+}
+
+.fc-card.gold-rare {
+    background: linear-gradient(160deg, #6a4800 0%, #b88a10 30%, #e8c840 55%, #f5e060 70%, #c9a227 100%);
+    color: #3a2800;
+    box-shadow: 0 8px 40px rgba(240, 208, 96, 0.5);
+}
+
+.fc-card.silver-common {
+    background: linear-gradient(160deg, #606878 0%, #a0a9b8 40%, #d0d8e8 70%, #a0a9b8 100%);
+    color: #202832;
+    box-shadow: 0 8px 40px rgba(160, 169, 184, 0.4);
+}
+
+.fc-card.bronze-common {
+    background: linear-gradient(160deg, #6a3010 0%, #a0522d 40%, #c87840 70%, #a0522d 100%);
+    color: #2a1000;
+    box-shadow: 0 8px 40px rgba(160, 82, 45, 0.4);
+}
+
+.fc-card.totw {
+    background: linear-gradient(160deg, #050510 0%, #1a1a3e 30%, #2e2e60 60%, #1a1a3e 100%);
+    color: #e8e0ff;
+    box-shadow: 0 8px 40px rgba(100, 80, 220, 0.5);
+}
+
+/* TOTW gets an extra diagonal stripe texture via ::before */
+.fc-card.totw::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 2px,
+            rgba(120, 100, 255, 0.04) 2px,
+            rgba(120, 100, 255, 0.04) 4px
+    );
+}
+
+.fc-card.hero {
+    background: linear-gradient(160deg, #1a0030 0%, #4a0080 40%, #7a20c0 70%, #4a0080 100%);
+    color: #f0d0ff;
+    box-shadow: 0 8px 40px rgba(120, 40, 200, 0.6);
+}
+
+.fc-card.tots {
+    background: linear-gradient(160deg, #003030 0%, #006666 40%, #00a0a0 60%, #006666 100%);
+    color: #d0ffff;
+    box-shadow: 0 8px 40px rgba(0, 160, 160, 0.5);
+}
+
+.fc-card.icon {
+    background: linear-gradient(160deg, #1a1000 0%, #3a2800 30%, #6a5000 60%, #c9a227 85%, #f0d060 100%);
+    color: #fff8e0;
+    box-shadow: 0 8px 40px rgba(201, 162, 39, 0.7);
+}
+
+.fc-card.motm {
+    background: linear-gradient(160deg, #0a1830 0%, #1e3060 40%, #3060c0 65%, #1e3060 100%);
+    color: #d0e8ff;
+    box-shadow: 0 8px 40px rgba(50, 100, 200, 0.5);
+}
+
+/* World Cup — trophy gold plus a blend of flag colors */
+.fc-card.worldcup {
+    background: linear-gradient(160deg, #003893 0%, #0057b8 25%, #ffd700 55%, #009739 80%, #ce1126 100%);
+    color: #fffdf0;
+    box-shadow: 0 8px 40px rgba(255, 215, 0, 0.5);
+}
+
+.fc-card.worldcup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 8px,
+            rgba(255, 255, 255, 0.05) 8px,
+            rgba(255, 255, 255, 0.05) 16px
+    );
+}
+
+/* Birthday — festive pink, gold, and purple with a confetti texture */
+.fc-card.birthday {
+    background: linear-gradient(160deg, #ff4d94 0%, #ff85b3 30%, #ffd700 60%, #7a20c0 100%);
+    color: #2a0a2a;
+    box-shadow: 0 8px 40px rgba(255, 77, 148, 0.5);
+}
+
+.fc-card.birthday::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+            radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2.5px),
+            radial-gradient(circle, rgba(255,255,255,0.35) 2px, transparent 2.5px);
+    background-size: 34px 34px, 22px 22px;
+    background-position: 0 0, 12px 18px;
+}
+
+/* Balloons — decorative only, hidden unless the card type is
+   "birthday". Sit above the top edge of the card, strings trailing
+   down into the card. */
+.card-balloons {
+    display: none;
+}
+
+.fc-card.birthday .card-balloons {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-balloons .balloon {
+    position: absolute;
+    font-size: 34px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.card-balloons .balloon-1 {
+    top: -16px;
+    left: 18px;
+    font-size: 30px;
+    transform: rotate(-12deg);
+}
+
+.card-balloons .balloon-2 {
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%) rotate(4deg);
+    font-size: 38px;
+}
+
+.card-balloons .balloon-3 {
+    top: -14px;
+    right: 16px;
+    font-size: 28px;
+    transform: rotate(14deg);
+}
+
+/* Spill The Code — themed on the brand's blue-and-gold logo palette */
+.fc-card.spillcode {
+    background: linear-gradient(160deg, #00344f 0%, #00507a 30%, #0080c0 60%, #f9a825 100%);
+    color: #f5fbff;
+    box-shadow: 0 8px 40px rgba(0, 128, 192, 0.5);
+}
+
+/* Mystery — neutral hidden state used by the Guessing Game before reveal */
+.fc-card.mystery {
+    background: linear-gradient(160deg, #20242e 0%, #2c3140 40%, #3a4050 70%, #20242e 100%);
+    color: #e6edf3;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------------------------------------------------------
+   16. CARD INNER ELEMENTS
+   - All the pieces that make up the card layout
+   - Sizes scaled up to match the larger 340px card width
+   --------------------------------------------------------- */
+
+/* Top row: rating+position on the left, flag+club on the right */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.card-left-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+/* The big OVR number */
+.card-rating {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Position abbreviation (ST, CAM, GK…) */
+.card-position {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+/* Country flag image */
+.card-flag {
+    width: 46px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Shown when no flag image is available */
+.card-flag-placeholder {
+    width: 46px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+/* Two-letter country code under the flag */
+.card-flag-code {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* Club name text (truncated with ellipsis if too long) */
+.card-club {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    opacity: 0.75;
+    margin-top: 4px;
+    max-width: 74px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* Club crest/logo image */
+.card-club-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+    margin: 4px auto 0;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+}
+
+/* Shown when no club logo is available */
+.card-club-placeholder {
+    width: 38px;
+    height: 38px;
+    margin: 4px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    opacity: 0.5;
+}
+
+/* Special ability tag — sits a little below the top edge,
+   offset toward the left of center, above the player photo */
+.card-special-ability {
+    position: absolute;
+    top: 58px;
+    left: 96px;
+    max-width: 130px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-align: left;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    opacity: 0.9;
+    z-index: 2;
+}
+
+/* Small label in the top-right corner e.g. "RARE GOLD" */
+.card-badge {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Container for the player photo */
+.card-photo-wrap {
+    position: relative;
+    height: 185px;
+    margin: 0 -4px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.card-photo-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* Silhouette shown before a photo is uploaded */
+.card-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.25;
+    gap: 8px;
+}
+
+.card-photo-placeholder svg {
+    width: 58px;
+    height: 58px;
+}
+
+.card-photo-placeholder span {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Spill The Code logo watermark — hidden unless the card type is
+   "spillcode", in which case it replaces the silhouette placeholder
+   and sits centered in the photo area (hidden again automatically
+   once a real photo is uploaded, since it lives inside the
+   placeholder which JS hides in that case). */
+.card-spillcode-logo {
+    display: none;
+    width: 130px;
+    height: auto;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
+}
+
+.fc-card.spillcode .card-photo-placeholder {
+    opacity: 1;
+}
+
+.fc-card.spillcode .card-photo-placeholder svg,
+.fc-card.spillcode .card-photo-placeholder span {
+    display: none;
+}
+
+.fc-card.spillcode .card-spillcode-logo {
+    display: block;
+}
+
+/* Player name in all-caps below the photo */
+.card-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Thin horizontal line between name and stats */
+.card-divider {
+    height: 1px;
+    background: currentColor; /* inherits the card's text color */
+    opacity: 0.2;
+    margin: 4px 0;
+}
+
+/* 3-column grid for the 6 stat boxes */
+.card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 10px;
+    margin-top: 10px;
+}
+
+.card-stat-item {
+    text-align: center;
+}
+
+/* The stat number e.g. "87" */
+.card-stat-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+}
+
+/* The stat label e.g. "PAC" */
+.card-stat-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    display: block;
+    margin-top: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   17. SHIMMER ANIMATION
+   - A diagonal white stripe that slides across premium cards
+   - Applied to gold-rare, icon, tots, hero via ::after
+   --------------------------------------------------------- */
+.fc-card.gold-rare::after,
+.fc-card.icon::after,
+.fc-card.tots::after,
+.fc-card.hero::after,
+.fc-card.worldcup::after,
+.fc-card.spillcode::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(
+            105deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.12) 50%,
+            transparent 60%
+    );
+    animation: shimmer 3s ease-in-out infinite;
+    pointer-events: none; /* stripe doesn't block clicks */
+}
+
+@keyframes shimmer {
+    0%   { left: -100%; top: -30%; }
+    100% { left:  180%; top: -30%; }
+}
+
+
+/* ---------------------------------------------------------
+   18. CAMERA MODAL
+   - Full-screen overlay with the live webcam feed and
+     capture / cancel controls. Hidden until .open is added.
+   --------------------------------------------------------- */
+.camera-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 14, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.camera-modal.open {
+    display: flex;
+}
+
+.camera-modal-inner {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 20px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.camera-modal-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.camera-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* mirror, like a selfie camera */
+}
+
+.camera-error {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.camera-btn {
+    padding: 11px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+}
+
+.camera-btn.capture {
+    background: linear-gradient(135deg, #c9a227, #f0d060);
+    color: #0d1117;
+}
+
+.camera-btn.cancel {
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+}
+
+.camera-btn:hover {
+    opacity: 0.9;
+}
+
+
+/* ---------------------------------------------------------
+   19. SCROLLBAR & UTILITIES
+   --------------------------------------------------------- */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 3px; }
+
+
+/* ---------------------------------------------------------
+   21. GUESSING GAME PAGE
+   - Single-column layout: mystery card on top, guess
+     controls (tier grid + overall step grid + actions)
+     in a panel below it, then a result message.
+   --------------------------------------------------------- */
+.guess-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100vh - 65px);
+    padding: 40px 20px 60px;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d1117 70%);
+    gap: 28px;
+}
+
+.guess-intro {
+    text-align: center;
+    max-width: 560px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.guess-intro strong {
+    color: var(--gold-light);
+}
+
+.guess-card-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.guess-panel {
+    width: 100%;
+    max-width: 460px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.guess-panel .section-title {
+    font-size: 13px;
+}
+
+/* Bronze / Silver / Gold tier-guess buttons */
+.guess-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.guess-tier-btn {
+    border: 2px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 14px 6px;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #0d1117;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.guess-tier-btn:hover {
+    border-color: var(--gold-primary);
+}
+
+.guess-tier-btn.active[data-tier="bronze"] {
+    border-color: #c87840;
+    color: #c87840;
+    background: rgba(160, 82, 45, 0.12);
+}
+
+.guess-tier-btn.active[data-tier="silver"] {
+    border-color: #d0d8e8;
+    color: #d0d8e8;
+    background: rgba(160, 169, 184, 0.12);
+}
+
+.guess-tier-btn.active[data-tier="gold"] {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    background: rgba(201, 162, 39, 0.12);
+}
+
+/* Overall-rating guess grid — every step from 50 to 99, in 5s */
+.guess-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.guess-step-btn {
+    border: 2px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 10px 4px;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    background: #0d1117;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.guess-step-btn:hover {
+    border-color: var(--gold-primary);
+}
+
+.guess-step-btn.active {
+    border-color: var(--gold-light);
+    color: #0d1117;
+    background: linear-gradient(135deg, #c9a227, #f0d060);
+}
+
+.guess-difference-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Action buttons: Generate / Submit / Reveal / Play Again */
+.guess-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.guess-btn {
+    padding: 13px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.guess-btn.primary {
+    background: linear-gradient(135deg, #c9a227, #f0d060);
+    color: #0d1117;
+}
+
+.guess-btn.secondary {
+    background: transparent;
+    border: 1px solid var(--gold-primary);
+    color: var(--gold-light);
+}
+
+.guess-btn.tertiary {
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+    grid-column: span 2;
+}
+
+.guess-btn:hover {
+    opacity: 0.9;
+}
+
+/* Feedback message shown after Submit Guess or Reveal Answer */
+.guess-result {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    display: none;
+}
+
+.guess-result.show {
+    display: block;
+}
+
+.guess-result.correct {
+    background: rgba(60, 180, 100, 0.12);
+    border: 1px solid #3cb464;
+    color: #6fe89a;
+}
+
+.guess-result.incorrect {
+    background: rgba(220, 70, 70, 0.12);
+    border: 1px solid #d04a4a;
+    color: #ff8080;
+}
+
+.guess-result.info {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+}
+
+.guess-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 460px;
+    line-height: 1.6;
+}
+
+
+/* ---------------------------------------------------------
+   20. RESPONSIVE — MOBILE
+   - Below 900px, stack the two panels vertically
+   --------------------------------------------------------- */
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 1fr; /* single column */
+    }
+    .controls-panel {
+        max-height: none; /* allow full scroll on mobile */
+    }
+    .brand-logo {
+        font-size: 40px;
+    }
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px 18px;
+    }
+    .header-logo {
+        height: 48px;
+    }
+    .header-right {
+        gap: 10px;
+    }
+    .nav-link {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+    .guess-step-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .guess-panel {
+        padding: 18px;
+    }
+}
